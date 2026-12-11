@@ -1,0 +1,40 @@
+{
+  "comun": {
+    "guardar": "Guardar",
+    "cancelar": "Cancelar",
+    "reintentar": "Reintentar",
+    "cargando": "Cargando…"
+  },
+  "menu": {
+    "pacientes": "Pacientes",
+    "agenda": "Agenda",
+    "configuracion": "Configuración",
+    "franquicias": "Franquicias",
+    "planes": "Planes",
+    "bitacora": "Bitácora",
+    "reportes": "Reportes",
+    "perfil": "Mi perfil",
+    "mostrar": "Mostrar menú",
+    "ocultar": "Ocultar menú",
+    "salir": "Salir",
+    "consultorioActivo": "Consultorio activo",
+    "plataforma": "Plataforma (todas las franquicias)",
+    "elegirConsultorio": "Elige un consultorio…",
+    "cargandoSesion": "Cargando tu sesión…",
+    "modoClaro": "Cambiar a modo claro",
+    "modoOscuro": "Cambiar a modo oscuro"
+  },
+  "error": {
+    "titulo": "Esta pantalla no se pudo mostrar",
+    "ayuda": "El resto del sistema sigue funcionando. Puedes reintentar o ir a otra sección."
+  },
+  "login": {
+    "titulo": "Entrar",
+    "ayuda": "Usa el correo que autorizó tu clínica.",
+    "correo": "Correo",
+    "password": "Contraseña",
+    "google": "Continuar con Google",
+    "lema": "El expediente de cada paciente, en todos tus consultorios.",
+    "resumen": "Agenda, consultas, recetas, vacunas y medicación en un solo lugar."
+  }
+}
