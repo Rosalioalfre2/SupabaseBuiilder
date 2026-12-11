@@ -1,0 +1,46 @@
+name: Deploy a Dokploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un solo despliegue a la vez; uno nuevo reemplaza al que aún no empezó.
+concurrency:
+  group: dokploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
+  desplegar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Dokploy construye la imagen con el Dockerfile; aquí solo se le avisa que despliegue.
+      - name: Disparar despliegue
+        env:
+          DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
+        run: |
+          test -n "$DOKPLOY_WEBHOOK_URL" || { echo "Falta el secreto DOKPLOY_WEBHOOK_URL"; exit 1; }
+          curl --fail-with-body --silent --show-error --max-time 60 -X POST "$DOKPLOY_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: push" \
+            -d '{"ref":"refs/heads/main"}'
